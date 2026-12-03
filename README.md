@@ -1,1 +1,48 @@
 # Source to Tap
+
+[![CI](https://github.com/ligsow6/source-to-tap/actions/workflows/ci.yml/badge.svg)](https://github.com/ligsow6/source-to-tap/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](.python-version)
+
+An AI agent that explains what's in your tap water, and where it comes from, by linking French
+drinking-water tests to the groundwater and rivers upstream.
+
+> **Status:** early development. Nothing below the quickstart works yet.
+
+## Why
+
+Several sites already map drinking-water quality by commune. This project goes further:
+
+1. **Trace water back to its source**: link distributed water to the groundwater bodies and
+   rivers upstream.
+2. **Trends over time**, not a single snapshot, including the effect of generalised PFAS
+   monitoring since 2026.
+3. **A conversational agent** that quantifies, cites regulations and explains the caveats.
+
+Scope: Gironde first, then Nouvelle-Aquitaine.
+
+## Quickstart
+
+Requirements: [uv](https://docs.astral.sh/uv/), Docker, GNU Make.
+
+```sh
+make install   # dependencies + git hooks
+make up        # Postgres 16 + pgvector (creates .env from .env.example on first run)
+make lint
+make test
+make down
+```
+
+## Data sources
+
+Data comes from [Hub'Eau](https://hubeau.eaufrance.fr/) under the
+[Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+Detailed attributions will be listed here as each source is integrated.
+
+## Roadmap
+
+Tracked in GitHub milestones (M0 to M8).
+
+## License
+
+Code released under the [MIT License](LICENSE).
