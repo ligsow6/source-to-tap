@@ -37,7 +37,14 @@ make down
 
 Data comes from [Hub'Eau](https://hubeau.eaufrance.fr/) under the
 [Licence Ouverte / Open Licence Etalab 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
-Detailed attributions will be listed here as each source is integrated.
+
+- Tap water quality: DIS dataset of the French health ministry
+- Groundwater quality: ADES
+- River quality: Naïades
+- Water abstraction: BNPE
+
+See [docs/data-sources.md](docs/data-sources.md) for volumes and known traps, and
+[ADR 0001](docs/adr/0001-source-to-tap-link.md) for how tap water is linked to its source.
 
 ## Roadmap
 
