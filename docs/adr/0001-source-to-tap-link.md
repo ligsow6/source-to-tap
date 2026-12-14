@@ -1,6 +1,6 @@
 # ADR 0001: Link tap water to its source by network and water body
 
-- Status: proposed (recommendation: go)
+- Status: accepted (go for Gironde)
 - Date: 2026-12-14
 
 ## Context
@@ -13,7 +13,7 @@ trends and the agent.
 We had to answer two questions on Gironde: does the link cover enough communes, and does it point
 to the right water?
 
-## Proposed link
+## Link
 
 1. `communes_udi` gives the communes served by each distribution network (UDI).
 2. ADES gives the stations of these communes that sample raw drinking water (network
