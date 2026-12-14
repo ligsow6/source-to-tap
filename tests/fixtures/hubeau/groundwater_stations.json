@@ -1,0 +1,179 @@
+{
+  "count": 2,
+  "first": null,
+  "last": null,
+  "prev": null,
+  "next": null,
+  "api_version": null,
+  "data": [
+    {
+      "bss_id": "BSS002BDAA",
+      "code_bss": "08763X0031/PZ2",
+      "urn_bss": "http://services.ades.eaufrance.fr/pointeau/BSS002BDAA",
+      "date_debut_mesure": "2004-11-24",
+      "date_fin_mesure": "2008-11-17",
+      "precision_coordonnees": 0,
+      "longitude": -0.103760786693151,
+      "latitude": 44.3917685670844,
+      "altitude": "115.0",
+      "code_insee": "33235",
+      "nom_commune": "Lavazan",
+      "num_departement": "33",
+      "nom_departement": "Gironde",
+      "nom_region": "Nouvelle-Aquitaine",
+      "circonscriptions_administrative_bassin": [
+        "Adour-Garonne"
+      ],
+      "bassin_dce": "L'Adour, la Garonne, la Dordogne, la Charente et les cours d'eau côtiers charentais et aquitains",
+      "urn_bassin_dce": "http://www.sandre.eaufrance.fr/geo/BassinDCE/FRF",
+      "code_nature_pe": 6,
+      "nom_nature_pe": "Forage",
+      "uri_nature_pe": "http://id.eaufrance.fr/NSA/149#6",
+      "libelle_pe": "PZ2",
+      "code_caracteristique_aquifere": "0",
+      "nom_caracteristique_aquifere": "Inconnu",
+      "uri_caracteristique_aquifere": "http://id.eaufrance.fr/NSA/605#0",
+      "code_etat_pe": 3,
+      "nom_etat_pe": "Opérationnel",
+      "uri_etat_pe": "http://id.eaufrance.fr/NSA/146#3",
+      "code_mode_gisement": 1,
+      "nom_mode_gisement": "Libre",
+      "uri_mode_gisement": "http://id.eaufrance.fr/NSA/81#1",
+      "profondeur_investigation": 8.0,
+      "commentaire_pe": null,
+      "codes_entite_hg_bdlisa": [
+        "308AC03"
+      ],
+      "noms_entite_hg_bdlisa": [
+        "Sables et graviers d'Onesse et de Belin (Plio-Quaternaire)"
+      ],
+      "urns_bdlisa": [
+        "http://reseau.eaufrance.fr/geotraitements/bdlisa/files/entite/308AC03.pdf"
+      ],
+      "codes_masse_eau_rap": null,
+      "noms_masse_eau_rap": null,
+      "urns_masse_eau_rap": [],
+      "codes_masse_eau_edl": null,
+      "noms_masse_eau_edl": null,
+      "urns_masse_eau_edl": [],
+      "codes_reseau": [
+        "0500000044",
+        "0000000075"
+      ],
+      "noms_reseau": [
+        "Réseau interdépartemental qualitatif des eaux souterraines pour le suivi des installations classées des départements 24, 33, 40, 47 et 64 ",
+        "Réseau national de suivi qualitatif des eaux souterraines pour le suivi historique des installations classées"
+      ],
+      "uris_reseau": [
+        "http://id.eaufrance.fr/DC/0500000044",
+        "http://id.eaufrance.fr/DC/0000000075"
+      ],
+      "geometry": {
+        "type": "Point",
+        "crs": {
+          "type": "name",
+          "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+          }
+        },
+        "coordinates": [
+          -0.103760786693151,
+          44.3917685670844
+        ]
+      },
+      "code_bassin_dce": "F"
+    },
+    {
+      "bss_id": "BSS001ZJAA",
+      "code_bss": "08272X0404/F4",
+      "urn_bss": "http://services.ades.eaufrance.fr/pointeau/BSS001ZJAA",
+      "date_debut_mesure": "1988-10-05",
+      "date_fin_mesure": "2023-05-24",
+      "precision_coordonnees": 18,
+      "longitude": -0.6168562734145931,
+      "latitude": 44.77144973383394,
+      "altitude": "19.5",
+      "code_insee": "33192",
+      "nom_commune": "Gradignan",
+      "num_departement": "33",
+      "nom_departement": "Gironde",
+      "nom_region": "Nouvelle-Aquitaine",
+      "circonscriptions_administrative_bassin": [
+        "Adour-Garonne"
+      ],
+      "bassin_dce": "L'Adour, la Garonne, la Dordogne, la Charente et les cours d'eau côtiers charentais et aquitains",
+      "urn_bassin_dce": "http://www.sandre.eaufrance.fr/geo/BassinDCE/FRF",
+      "code_nature_pe": 6,
+      "nom_nature_pe": "Forage",
+      "uri_nature_pe": "http://id.eaufrance.fr/NSA/149#6",
+      "libelle_pe": "CAZEAUX 4 (GRADIGNAN-33)",
+      "code_caracteristique_aquifere": "0",
+      "nom_caracteristique_aquifere": "Inconnu",
+      "uri_caracteristique_aquifere": "http://id.eaufrance.fr/NSA/605#0",
+      "code_etat_pe": 3,
+      "nom_etat_pe": "Opérationnel",
+      "uri_etat_pe": "http://id.eaufrance.fr/NSA/146#3",
+      "code_mode_gisement": 2,
+      "nom_mode_gisement": "Captif",
+      "uri_mode_gisement": "http://id.eaufrance.fr/NSA/81#2",
+      "profondeur_investigation": 350.0,
+      "commentaire_pe": null,
+      "codes_entite_hg_bdlisa": [
+        "334AG04"
+      ],
+      "noms_entite_hg_bdlisa": [
+        "Calcaires, grès et sables marins de l'Eocène moyen du nord du Bassin aquitain"
+      ],
+      "urns_bdlisa": [
+        "http://reseau.eaufrance.fr/geotraitements/bdlisa/files/entite/334AG04.pdf"
+      ],
+      "codes_masse_eau_rap": [
+        "FG114"
+      ],
+      "noms_masse_eau_rap": [
+        "Sables, graviers, grès et calcaires de l'Eocène inférieur et moyen majoritairement captif du Nord du Bassin aquitain"
+      ],
+      "urns_masse_eau_rap": [
+        "http://www.sandre.eaufrance.fr/geo/MasseDEauSouterraine/FG114"
+      ],
+      "codes_masse_eau_edl": [
+        "FG114"
+      ],
+      "noms_masse_eau_edl": [
+        "Sables, graviers, grès et calcaires de l'Eocène inférieur et moyen majoritairement captif du Nord du Bassin aquitain"
+      ],
+      "urns_masse_eau_edl": [
+        "http://www.sandre.eaufrance.fr/geo/MasseDEauSouterraine/FG114"
+      ],
+      "codes_reseau": [
+        "0500000276",
+        "0000000028",
+        "0500000004"
+      ],
+      "noms_reseau": [
+        "Méta-réseau interdépartemental de suivi quantitatif des eaux souterraines des départements 24, 33, 40, 47, 64",
+        "Réseau national de suivi au titre du contrôle sanitaire sur les eaux brutes utilisées pour la production d'eau potable",
+        "Réseau départemental de suivi quantitatif des eaux souterraines de la Gironde (33)"
+      ],
+      "uris_reseau": [
+        "http://id.eaufrance.fr/DC/0500000276",
+        "http://id.eaufrance.fr/DC/0000000028",
+        "http://id.eaufrance.fr/DC/0500000004"
+      ],
+      "geometry": {
+        "type": "Point",
+        "crs": {
+          "type": "name",
+          "properties": {
+            "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+          }
+        },
+        "coordinates": [
+          -0.6168562734145931,
+          44.77144973383394
+        ]
+      },
+      "code_bassin_dce": "F"
+    }
+  ]
+}
