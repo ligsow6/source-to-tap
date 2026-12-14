@@ -113,6 +113,31 @@ def test_fetch_period_yields_an_empty_slice_without_data() -> None:
     assert slices == [hubeau.Slice(day, day, [])]
 
 
+def test_groundwater_period_keeps_samples_of_the_last_day_once() -> None:
+    samples = [
+        "2024-09-30T10:00:00Z",
+        "2024-10-01T09:30:00Z",
+        "2024-10-02T00:00:00Z",
+        "2024-10-02T15:00:00Z",
+    ]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        # Same behaviour as the live API: the end bound is midnight, included.
+        params = request.url.params
+        start = params["date_debut_prelevement"] + "T00:00:00Z"
+        end = params["date_fin_prelevement"] + "T00:00:00Z"
+        rows = [{"date_debut_prelevement": s} for s in samples if start <= s <= end]
+        return httpx.Response(200, json={"count": len(rows), "data": rows[: int(params["size"])]})
+
+    client = make_client(handler)
+    endpoint = hubeau.GROUNDWATER_ANALYSES
+    first = next(client.fetch_period(endpoint, date(2024, 9, 30), date(2024, 10, 1)))
+    second = next(client.fetch_period(endpoint, date(2024, 10, 2), date(2024, 10, 2)))
+
+    assert [r["date_debut_prelevement"] for r in first.rows] == samples[:2]
+    assert [r["date_debut_prelevement"] for r in second.rows] == samples[2:]
+
+
 def test_fetch_period_rejects_invalid_calls() -> None:
     client = make_client(lambda _: page(0, 0))
     with pytest.raises(ValueError, match="no date filter"):

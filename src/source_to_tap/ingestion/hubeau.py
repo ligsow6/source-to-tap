@@ -35,6 +35,9 @@ class Endpoint:
     filters: frozenset[str]
     date_from: str | None = None
     date_to: str | None = None
+    # Set when date_to means midnight at the start of that day, which drops the
+    # samples taken later on the last day. Holds the sampling date field.
+    midnight_end_field: str | None = None
 
 
 DIS_RESULTS = Endpoint(
@@ -56,6 +59,7 @@ GROUNDWATER_ANALYSES = Endpoint(
     frozenset({"num_departement", "code_insee_actuel", "bss_id", "code_param"}),
     date_from="date_debut_prelevement",
     date_to="date_fin_prelevement",
+    midnight_end_field="date_debut_prelevement",
 )
 RIVER_STATIONS = Endpoint(
     "v2/qualite_rivieres/station_pc",
@@ -136,14 +140,20 @@ class HubeauClient:
         if start > end:
             raise ValueError(f"start {start} is after end {end}")
 
+        sampled_on = endpoint.midnight_end_field
+        until = end + timedelta(days=1) if sampled_on else end
         dated = {
             **filters,
             endpoint.date_from: start.isoformat(),
-            endpoint.date_to: end.isoformat(),
+            endpoint.date_to: until.isoformat(),
         }
         total = self.count(endpoint, **dated)
         if total <= MAX_ROWS:
-            yield Slice(start, end, self.fetch(endpoint, **dated) if total else [])
+            rows = self.fetch(endpoint, **dated) if total else []
+            if sampled_on:
+                # Samples dated exactly midnight of the extra day belong to the next slice.
+                rows = [row for row in rows if row[sampled_on][:10] <= end.isoformat()]
+            yield Slice(start, end, rows)
         elif start == end:
             raise TooManyResultsError(f"{endpoint.path} {dated}: {total} rows in one day")
         else:
