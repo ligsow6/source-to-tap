@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install up down psql lint format test
+.PHONY: help install up down psql backfill lint format test
 
 help: ## List available targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
@@ -20,6 +20,13 @@ down: ## Stop containers (data volume is kept)
 
 psql: ## Open a psql shell on the local database
 	docker compose exec postgres sh -c 'psql -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"'
+
+START ?= 2016-01-01
+END ?= $(shell date +%F)
+backfill: .env ## Load raw data for a department: make backfill DEPT=33 [START=... END=...]
+	@test -n "$(DEPT)" || { echo "DEPT is required, e.g. make backfill DEPT=33"; exit 1; }
+	uv run --env-file .env python -m source_to_tap.ingestion.backfill \
+		--department $(DEPT) --start $(START) --end $(END)
 
 lint: ## Lint, check formatting and type-check
 	uv run ruff check .
