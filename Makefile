@@ -30,5 +30,5 @@ format: ## Auto-fix lint issues and format code
 	uv run ruff check --fix .
 	uv run ruff format .
 
-test: ## Run the test suite with coverage
-	uv run pytest
+test: .env ## Run the test suite with coverage (needs make up)
+	uv run --env-file .env pytest
