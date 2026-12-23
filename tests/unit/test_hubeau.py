@@ -110,7 +110,7 @@ def test_fetch_period_fails_when_one_day_is_too_large() -> None:
 def test_fetch_period_yields_an_empty_slice_without_data() -> None:
     day = date(1990, 1, 1)
     slices = list(make_client(lambda _: page(0, 0)).fetch_period(hubeau.DIS_RESULTS, day, day))
-    assert slices == [hubeau.Slice(day, day, [])]
+    assert [(s.start, s.end, s.rows) for s in slices] == [(day, day, [])]
 
 
 def test_groundwater_period_keeps_samples_of_the_last_day_once() -> None:
@@ -136,6 +136,10 @@ def test_groundwater_period_keeps_samples_of_the_last_day_once() -> None:
 
     assert [r["date_debut_prelevement"] for r in first.rows] == samples[:2]
     assert [r["date_debut_prelevement"] for r in second.rows] == samples[2:]
+    assert second.params == {
+        "date_debut_prelevement": "2024-10-02",
+        "date_fin_prelevement": "2024-10-03",
+    }
 
 
 def test_fetch_period_rejects_invalid_calls() -> None:

@@ -86,6 +86,7 @@ class Slice:
     start: date
     end: date
     rows: list[Row]
+    params: dict[str, str]  # as sent to the API
 
 
 class HubeauClient:
@@ -153,7 +154,7 @@ class HubeauClient:
             if sampled_on:
                 # Samples dated exactly midnight of the extra day belong to the next slice.
                 rows = [row for row in rows if row[sampled_on][:10] <= end.isoformat()]
-            yield Slice(start, end, rows)
+            yield Slice(start, end, rows, dated)
         elif start == end:
             raise TooManyResultsError(f"{endpoint.path} {dated}: {total} rows in one day")
         else:
