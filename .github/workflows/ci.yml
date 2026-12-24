@@ -16,6 +16,21 @@ jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        # Same values as .env.example, which make test copies to .env.
+        env:
+          POSTGRES_USER: source_to_tap
+          POSTGRES_PASSWORD: change-me
+          POSTGRES_DB: source_to_tap
+        ports:
+          - 5433:5432
+        options: >-
+          --health-cmd "pg_isready -U source_to_tap"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
 
