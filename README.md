@@ -7,7 +7,8 @@
 An AI agent that explains what's in your tap water, and where it comes from, by linking French
 drinking-water tests to the groundwater and rivers upstream.
 
-> **Status:** early development. Nothing below the quickstart works yet.
+> **Status:** early development. Ingestion into Postgres works; the warehouse, the agent and the
+> web page do not exist yet.
 
 ## Why
 
@@ -29,8 +30,15 @@ Requirements: [uv](https://docs.astral.sh/uv/), Docker, GNU Make.
 make install   # dependencies + git hooks
 make up        # Postgres 16 + pgvector (creates .env from .env.example on first run)
 make lint
-make test
+make test      # integration tests use a separate database on the same server
 make down
+```
+
+Load raw data for Gironde, then rerun it at will: only new or corrected rows are written.
+
+```sh
+make backfill DEPT=33 START=2025-03-01 END=2025-03-31   # one month, about 15 seconds
+make backfill DEPT=33                                   # since 2016, about 8 GB
 ```
 
 ## Data sources
